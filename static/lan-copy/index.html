@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="arrow" data-motion>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,8 +36,6 @@
 .lc-lang:focus-visible { outline-color: var(--lc-accent); }
 @media (max-width: 1023px) { .lc-lang { height: 44px; } }
 
-html[data-lang="en"] #local .mo-la__type { max-width: 12ch; font-size: clamp(40px, 7.2vw, 104px); }
-
 /* marketing: the share tile, the why, the how, the compare */
 .lc-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lc-accent); }
 .lc-share-tile { width: 260px; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #0b0d10; border: 1px solid #2a2d33; }
@@ -50,6 +48,12 @@ html[data-lang="en"] #local .mo-la__type { max-width: 12ch; font-size: clamp(40p
 .lc-why__grid { margin-top: 28px; align-items: start; }
 .lc-why h2 { font-family: var(--font-text); font-size: var(--t-h2); line-height: 1.18; font-weight: 500; letter-spacing: -.02em; color: var(--p-ink); }
 .lc-why h2 .muted { color: var(--p-muted); }
+.lc-why h2 .lc-line { display: block; }
+/* a product mock is its own light surface: its words take the mock's ink, never the page's */
+.ui { color: var(--u-ink); }
+/* mock meta labels: keep small 12.5px text at AA on their own surface */
+#files .app.ui { --fx-muted: #9aa0a8; }
+#fragments .lc-frag { --fx-muted: #3e444c; }
 .lc-why__grid > .span-6 > p { margin-top: 22px; max-width: 52ch; font-size: 17px; line-height: 1.7; color: var(--p-muted); }
 .lc-route { padding-top: 2px; }
 .lc-route__row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 16px; padding: 18px 0; border-bottom: 1px solid #23262b; }
@@ -84,12 +88,7 @@ html[data-lang="en"] #local .mo-la__type { max-width: 12ch; font-size: clamp(40p
 .lc-how__file { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 12px 0; border-bottom: 1px solid #23262b; font-size: 12px; color: #cfd2d8; }
 .lc-how__file:last-child { border-bottom: 0; }
 .lc-how__file em { font-style: normal; font-size: 11.5px; color: #8b919a; }
-.lc-compare { margin-top: 10px; }
-.lc-compare__row { display: grid; grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr)); gap: 16px; padding: 12px 0; border-bottom: 1px solid #23262b; font-size: 12px; color: var(--p-muted); }
-.lc-compare__row > span:first-child { color: #cfd2d8; }
-.lc-compare__row .is-us { color: var(--p-ink); }
-.lc-compare__head { padding: 10px 0; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #8b919a; border-bottom: 0; }
-.lc-compare__head .is-us { color: var(--lc-accent); }
+
 .nav__link { position: relative; }
 .nav__link.is-active { color: var(--p-ink); }
 .nav__link.is-active::after { content: ""; position: absolute; left: var(--s-2); right: var(--s-2); bottom: 7px; height: 2px; background: var(--lc-accent); }
@@ -115,8 +114,8 @@ html[data-lang="en"] #local .mo-la__type { max-width: 12ch; font-size: clamp(40p
   .lc-how__step:last-child { padding-right: 0; }
   .lc-how__visual { min-height: 55px; padding: 8px; }
   #how { --hm: 1; }
-  .lc-compare__row { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; font-size: 12px; }
-  .lc-compare__head { font-size: 11.5px; }
+  
+  
 }
 </style>
 <noscript><style>html.i18n-pending body { visibility: visible; }</style></noscript>
@@ -124,12 +123,11 @@ html[data-lang="en"] #local .mo-la__type { max-width: 12ch; font-size: clamp(40p
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
 <style>
 @font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/anton.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-mono-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
@@ -183,7 +181,7 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
 
 /* ---------------------------------------------------------------- the app UI inside the page */
 .ui.lc {
-  --fx-bg: #f3efe6; --fx-surface: #e8e2d6; --fx-ink: #1b1d22; --fx-muted: #5f646c;
+  --fx-bg: #f3efe6; --fx-surface: #e8e2d6; --fx-ink: #1b1d22; --fx-muted: #4b5158;
   --fx-accent: #3977f6; --fx-accent-ink: #ffffff; --ui-font: var(--font-ui);
   --ui-mono: var(--font-mono); --ui-radius: 12px;
 }
@@ -249,12 +247,12 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
 .app > .lc-chrome + .app__pane { border-top: 0; }
-.app .lc-main { height: 100%; }
+.app .lc-main { height: 100%; mask-image: linear-gradient(#000 calc(100% - 34px), transparent); }
 .app .lc-toolbar { height: 44px; }
 .lc-preview { height: 100%; display: flex; flex-direction: column; background: var(--u-bg); }
 .lc-preview__bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-bottom: 1px solid var(--u-line); background: var(--u-bg); }
-.lc-preview__bar b { font-size: 14px; font-weight: 500; }
-.lc-preview__bar span { font-size: 12.5px; color: var(--u-soft); }
+.lc-preview__bar b { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.lc-preview__bar span { flex: none; font-size: 12.5px; color: var(--u-soft); white-space: nowrap; }
 .lc-preview__bar .lc-btn { margin-left: auto; }
 .lc-paper { width: min(84%, 430px); margin: 18px auto 0; padding: 26px 30px 40px; background: #fbf7ef; border: 1px solid #e2dccd; box-shadow: 0 10px 30px -18px rgb(20 33 61 / .45); color: #2b3650; font-size: 12.5px; line-height: 1.85; }
 .lc-paper h4 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; color: #14213d; }
@@ -273,9 +271,12 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
   .app .lc-body { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 639px) {
-  .app.ui { grid-template-rows: 46px minmax(0, 1fr); }
-  .app > .app__pane--list { display: none; }
-  .app > .app__pane--open { border-top: 0; }
+  .app.ui { grid-template-rows: 46px auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: none; border-top: 1px solid var(--u-line); }
+  .app > .app__pane--open { border-top: 1px solid var(--u-line); }
+  .app .lc-main > .lc-row:nth-child(n+7) { display: none; }
+  #files .app.ui { flex: none; height: auto; }
+  #files .app > .app__pane--open { min-height: 420px; }
   .lc-cols, .lc-row { grid-template-columns: 22px minmax(0, 1fr) 58px; }
   .lc-cols > :nth-child(3), .lc-row > .lc-date { display: none; }
 }
@@ -289,6 +290,7 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
 .lc-compose span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lc-compose .lc-btn { margin-left: 0; height: 24px; }
 .lc-frag__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 0 14px 14px; }
+.lc-frag__grid .lc-fcard:nth-child(n+5) { display: none; }
 .lc-fcard { display: flex; flex-direction: column; min-width: 0; padding: 10px 11px; border-radius: 9px; background: var(--u-fill); box-shadow: inset 0 0 0 1px var(--u-line); }
 .lc-fcard__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--u-soft); }
 .lc-fcard__head b { font-size: 12px; font-weight: 500; color: var(--u-ink); }
@@ -307,87 +309,26 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
 
 /* print: three steps */
 .step-num { display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #2362df; }
-#print .card > .panel { --p-h: 236px; }
-#print .card .stage > .at-rise { --ax: 18px; --ay: 26px; }
-.lc-mini { width: 292px; overflow: hidden; border-radius: 10px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow); }
-.lc-mini__bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; border-bottom: 1px solid var(--u-line); font-size: 12.5px; color: var(--u-muted); }
-.lc-mini__bar b { font-size: 12px; font-weight: 500; color: var(--u-ink); }
-.lc-mini__body { padding: 8px 10px 10px; }
-.lc-filepick { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--u-line); font-size: 12.5px; }
-.lc-filepick:last-child { border-bottom: 0; }
-.lc-filepick .lc-type { width: 18px; height: 22px; }
-.lc-filepick span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lc-filepick em { font-style: normal; color: var(--u-soft); font-size: 12px; }
-.lc-pageview { margin: 8px auto 0; width: 128px; padding: 10px 12px 14px; background: #fbf7ef; border: 1px solid #e2dccd; box-shadow: 0 6px 16px -12px rgb(20 33 61 / .5); }
-.lc-pageview i { display: block; height: 4px; margin-bottom: 5px; border-radius: 2px; background: #e3dccd; }
-.lc-pageview i:nth-child(1) { width: 58%; height: 6px; background: #c9d6e8; }
-.lc-pageview i:nth-child(2) { width: 92%; } .lc-pageview i:nth-child(3) { width: 84%; } .lc-pageview i:nth-child(4) { width: 90%; } .lc-pageview i:nth-child(5) { width: 62%; }
-.lc-pageview .lc-pageview__foot { display: flex; justify-content: space-between; margin-top: 9px; font-size: 11.5px; color: #71809a; }
-.lc-queue { display: grid; gap: 7px; }
-.lc-setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid var(--u-line); font-size: 12.5px; color: var(--u-muted); }
-.lc-setting:first-child { border-top: 0; }
-.lc-setting b { font-weight: 500; color: var(--u-ink); }
-.lc-queue__row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--u-muted); }
-.lc-queue__row b { font-size: 12px; font-weight: 500; color: var(--u-ink); }
-.lc-check { display: grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; background: #e3f4ec; color: #237a55; }
-.lc-check svg { width: 10px; height: 10px; }
+
+   
 
 /* plugins */
-#plugins .card > .panel { --p-h: 226px; }
-#plugins .card .stage > .at-rise { --ax: 18px; --ay: 22px; }
-.lc-plugin { width: 300px; overflow: hidden; border-radius: 10px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow); }
-.lc-plugin__row { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-top: 1px solid var(--u-line); font-size: 12.5px; }
-.lc-plugin__row:first-child { border-top: 0; }
-.lc-plugin__row b { font-size: 12px; font-weight: 500; }
-.lc-plugin__row span { margin-left: auto; font-size: 12px; color: var(--u-soft); }
-.lc-plugin__row .lc-pill { margin-left: auto; height: 19px; padding: 0 7px; display: inline-flex; align-items: center; gap: 4px; border-radius: 99px; font-size: 12px; color: #237a55; background: #e3f4ec; }
-.lc-plugin__row .lc-pill--off { color: #7a6a4a; background: #f4efe4; }
-.lc-plugin__row .lc-ico { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 6px; background: var(--u-fill-2); color: var(--u-muted); }
-.lc-plugin__row .lc-ico svg { width: 13px; height: 13px; }
-.lc-events { width: 300px; overflow: hidden; border-radius: 10px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow); font-size: 12.5px; }
-.lc-event { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-top: 1px solid var(--u-line); color: var(--u-muted); }
-.lc-event:first-child { border-top: 0; }
-.lc-event code { font-family: var(--font-mono); font-size: 12px; color: var(--u-ink); }
-.lc-event time { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--u-soft); font-size: 12px; }
-.lc-event .lc-dot { width: 5px; height: 5px; box-shadow: none; }
-.lc-event.is-new { animation: lc-event 3.6s ease-in-out 1 both; }
-@keyframes lc-event { 0%, 8% { background: var(--u-tint); } 30%, 100% { background: transparent; } }
-@media (prefers-reduced-motion: reduce) { .lc-event.is-new { animation: none; } }
-.lc-container { display: grid; gap: 7px; font-size: 12.5px; color: var(--u-muted); }
-.lc-container__head { display: flex; align-items: center; gap: 7px; }
-.lc-container__head b { font-size: 12px; font-weight: 500; color: var(--u-ink); }
-.lc-container__kv { display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; border-top: 1px solid var(--u-line); }
-.lc-container__kv b { font-weight: 500; color: var(--u-ink); font-family: var(--font-mono); font-size: 12px; }
-.lc-off { display: grid; gap: 8px; justify-items: start; }
-.lc-off .lc-off__title { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--u-ink); }
-.lc-off .lc-off__title i { width: 7px; height: 7px; border-radius: 50%; background: #c98a1b; }
-.lc-off p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--u-muted); }
 
 /* the devices section */
-#devices .frame--split { padding: clamp(20px, 4vw, 52px); }
-#devices .dg { width: 100%; height: 100%; min-height: 280px; }
-#devices .dg * { transition: none !important; animation: none !important; }
 
 /* the plugin manifest strip */
-.lc-manifest { margin-top: var(--s-6); display: flex; flex-direction: column; overflow: hidden; min-width: 0; border-radius: 12px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow-sm); }
-.lc-manifest__bar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--u-line); font-size: 12.5px; color: var(--u-muted); }
-.lc-manifest__bar b { font-size: 12px; font-weight: 500; color: var(--u-ink); }
-.lc-manifest pre { margin: 0; padding: 10px 14px 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; color: #2b3650; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 .group, .grid, .card { min-width: 0; }
 .lc-help { margin-top: var(--s-6); max-width: 360px; padding: 14px; border-radius: 12px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow-sm); }
 .lc-help__head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
 .lc-help__head img { width: 22px; height: 22px; border-radius: 6px; }
 .lc-help p { margin: 8px 0 10px; font-size: 12px; line-height: 1.5; color: var(--u-muted); }
 .lc-help .lc-btn { margin-left: 0; height: 24px; }
-.lc-manifest .k { color: #2362df; } .lc-manifest .s { color: #2f7d60; }
+ 
 
 /* the one statement moment */
-#local .mo-la__type { max-width: 8ch; font-size: clamp(52px, 8.6vw, 124px); }
-#local .mo-la__sub { max-width: 46ch; }
-@media (max-width: 639px) { #local .mo-la__type { font-size: clamp(44px, 13.5vw, 76px); } }
 
 /* the section notes under the plugin grid */
-#plugins .section-note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
 
 /* FAQ and close */
 #faq .faq { max-width: none; }
@@ -400,30 +341,32 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
   .lc-share { padding: 14px; }
   .lc-share__body { gap: 12px; }
   .lc-qr { width: 84px; height: 84px; }
-  .lc-frag__grid { grid-template-columns: minmax(0, 1fr); }
+  .lc-frag__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lc-frag__grid .lc-fcard:nth-child(n+3) { display: none; }
+  #fragments .frame--split { --ratio: 108%; }
   .lc-frag { width: 100%; }
   .lc-paper { width: 100%; margin-top: 12px; padding: 22px 22px 34px; border-left: 0; border-right: 0; }
   .ly-piece--main .lc-side { display: none; }
   .ly-piece--main .lc-body { grid-template-columns: minmax(0, 1fr); }
   .ly-piece--main .lc-toolbar .lc-count, .ly-piece--main .lc-toolbar .lc-btn { display: none; }
-  #devices .frame--split { padding: 16px; --ratio: 60%; }
-  #devices .dg { min-height: 200px; }
-  #print { --hm: 2; }
-  #print .card > .panel { --p-h: 250px; }
-  #print .stage > .at-rise { top: 50%; transform: translateY(-50%); }
-  #print .card, #plugins .card { --c-pad: 16px; }
-  #print .card > p, #plugins .card > p { font-size: 14px; line-height: 20px; }
-  #plugins .card > .panel { --p-h: 116px; }
-  #plugins .section-head p { display: none; }
-  #plugins .section-head { margin-bottom: var(--s-5); }
-  .lc-manifest + p { display: none; }
-  .lc-manifest { margin-top: var(--s-3); }
-  .lc-manifest__bar { height: 28px; }
-  .lc-manifest pre { padding: 6px 10px 8px; font-size: 11.5px; line-height: 1.35; }
-  .lc-plugin__import, .lc-off .lc-btn { display: none; }
-  #plugins .lc-event:nth-of-type(4) { display: none; }
-  #plugins .lc-plugin__row:nth-of-type(n+4) { display: none; }
-  #plugins .lc-container__kv:nth-of-type(n+4) { display: none; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .lc-panel-fade { -webkit-mask: none; mask: none; }
   .lc-help { display: none; }
   #faq .faq__item { padding: 17px 0; gap: 4px; }
@@ -440,8 +383,6 @@ html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var
   .footer__lede { font-size: 16px; }
   .footer__legal { margin-top: var(--s-2); padding-top: var(--s-2); gap: var(--s-1) var(--s-3); }
 }
-@media (min-width: 640px) and (max-width: 1023px) { #print { --h: 2; } }
-@media (min-width: 640px) and (max-width: 1279px) { .lc-manifest { display: none; } }
 
 /* ================================================================ dark print system */
 html { background: #07080a; }
@@ -473,7 +414,7 @@ p, h1, h2, h3 { margin-top: 0; }
 /* the masthead */
 main > .hero.hero--mast { height: 100svh; padding: calc(var(--nav) + 78px) 0 50px; }
 .hero--mast .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.lc-mast { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
+.lc-mast { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: end; }
 .lc-term { width: 260px; }
 .lc-hero__body { display: flex; flex-direction: column; gap: 24px; }
 .lc-mast__aside { min-width: 0; }
@@ -489,7 +430,7 @@ main > .hero.hero--mast { height: 100svh; padding: calc(var(--nav) + 78px) 0 50p
 .lc-mast__copy { min-width: 0; }
 .lc-hero__foot { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #23262b; font-size: 11.5px; letter-spacing: .12em; color: #8b919a; text-transform: uppercase; }
 .lc-hero__foot .lc-fill { border-top: 1px dotted #363a42; }
-.lc-wordmark { font-family: var(--font-wordmark); font-size: clamp(64px, 13.2vw, 190px); line-height: .82; letter-spacing: -.01em; color: var(--lc-accent); white-space: nowrap; margin: 0; }
+.lc-wordmark { font-family: var(--font-wordmark); font-size: clamp(56px, 10.4vw, 150px); line-height: .82; letter-spacing: -.01em; color: var(--lc-accent); white-space: nowrap; margin: 0; text-align: right; }
 main > .hero--mast h1 { font-family: var(--font-text); font-size: clamp(28px, 2.9vw, 42px); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; color: var(--p-ink); max-width: 24ch; }
 .hero--mast .hero__lead { margin-top: 18px; max-width: 58ch; font-size: 17px; line-height: 1.7; color: var(--p-muted); }
 .hero--mast .btn-row { margin-top: 26px; }
@@ -501,35 +442,40 @@ main > .hero--mast h1 { font-family: var(--font-text); font-size: clamp(28px, 2.
 .lc-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--p-muted); }
 .lc-kicker b { color: var(--lc-accent); font-weight: 500; }
 .lc-kicker::after { content: ""; flex: 1; border-top: 1px solid #2a2d33; }
+.lc-anywhere { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px; border-top: 1px solid #23262b; }
+.lc-anywhere__item { padding: 16px 24px 0 0; }
+.lc-anywhere__item + .lc-anywhere__item { padding-left: 24px; border-left: 1px solid #23262b; }
+.lc-anywhere__item b { display: block; font-size: 15px; font-weight: 500; color: var(--p-ink); }
+.lc-anywhere__item span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--p-muted); }
+.lc-anywhere__item code { padding: 1px 4px; background: #111417; font-family: var(--font-mono); font-size: 12px; color: var(--p-ink); }
+.lc-anywhere__note { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #23262b; font-size: 13px; line-height: 1.7; color: #8b919a; }
+@media (max-width: 639px) {
+  .lc-anywhere { grid-template-columns: minmax(0, 1fr); }
+  .lc-anywhere__item { padding: 14px 0; }
+  .lc-anywhere__item + .lc-anywhere__item { padding-left: 0; border-left: 0; border-top: 1px solid #23262b; }
+}
 .section-head h2, .section .grid h2 { font-family: var(--font-text); font-size: var(--t-h2); line-height: 1.18; font-weight: 500; letter-spacing: -.02em; color: var(--p-ink); }
 .section-head p, .section .grid > p { color: var(--p-muted); }
 .section-head { gap: var(--s-4); }
 .section .grid--top > p { font-size: 18px; line-height: 1.7; }
 
 /* cards become hairline cells, panels become dark frames for the light product UI */
-.section .card, #print .card, #plugins .card { background: transparent; border: 0; border-top: 1px solid #23262b; border-radius: 0; box-shadow: none; padding: 22px 0 8px; }
+.section .card{ background: transparent; border: 0; border-top: 1px solid #23262b; border-radius: 0; box-shadow: none; padding: 22px 0 8px; }
 .section .card > h3 { font-family: var(--font-text); font-size: 17px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: var(--p-ink); }
 .section .card > p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--p-muted); }
-.section .card > .panel { margin: 22px 0 0; }
-.section .panel { background: #efe9dd; background-image: none; border: 1px solid #23262b; border-radius: 0; box-shadow: none; }
-.section .panel::after { border-radius: 0; }
-.section .panel .stage { border-radius: 0; }
-.step-num { color: var(--lc-accent); font-size: 11.5px; letter-spacing: .14em; }
+
+.step-num { display: block; width: auto; height: auto; margin-bottom: 10px; border: 0; border-radius: 0; color: var(--lc-accent); font-size: 11.5px; letter-spacing: .14em; }
 .step-num::before { content: ""; }
-#print .card > p { min-height: 2lh; }
 
 /* framed product windows */
 .frame { background: #0a0c0f; border: 1px solid #23262b; border-radius: 0; box-shadow: none; }
 .frame::after { border-radius: 0; }
 .app.ui { border: 1px solid #2a2d33; border-radius: 0; box-shadow: none; }
 .app > .app__pane + .app__pane { border-color: #23262b; }
-#devices .frame--split { background: #0a0c0f; }
+
 #fragments .frame--split { background: #f1ece2; }
 
 /* the statement */
-#local .mo-la__type { font-family: var(--font-text); font-weight: 500; color: var(--p-ink); }
-#local .mo-la__sub { color: var(--p-muted); }
-#local .lc-kicker { max-width: 760px; }
 
 /* the FAQ becomes a ruled list */
 #faq .faq__item { border-top: 1px solid #23262b; border-bottom: 0; padding: 14px 0; gap: 4px; }
@@ -541,22 +487,12 @@ main > .hero--mast h1 { font-family: var(--font-text); font-size: clamp(28px, 2.
 .faq-mark { color: var(--lc-accent); }
 
 /* the plugin manifest is a dark code block */
-.lc-manifest { background: #0a0c0f; border: 1px solid #23262b; border-radius: 0; box-shadow: none; }
-.lc-manifest__bar { border-bottom-color: #23262b; color: #8b919a; }
-.lc-manifest__bar b { color: var(--p-ink); }
-.lc-manifest pre { color: #c6c9d0; }
-.lc-manifest .k { color: var(--lc-accent); }
-.lc-manifest .s { color: #cfd2d8; }
-.lc-plugin-foot { margin-top: var(--s-6); }
-.lc-plugin-foot .lc-manifest { margin-top: 0; }
-.lc-protocol h3 { font-family: var(--font-text); font-size: 17px; font-weight: 500; color: var(--p-ink); }
-.lc-protocol p { font-size: 14px; line-height: 1.6; color: var(--p-muted); }
 
 /* the close and the footer */
 footer.closing { border-top: 1px solid #23262b; background: #07080a; }
 .closing__cta h2 { font-family: var(--font-text); font-size: var(--t-h2); line-height: 1.18; font-weight: 500; letter-spacing: -.02em; color: var(--p-ink); }
 .closing__cta > .section-head p { color: var(--p-muted); }
-.lc-assets { margin-top: 8px; }
+
 .lc-asset { display: grid; grid-template-columns: 190px minmax(0, 1fr) 64px 18px; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #23262b; text-decoration: none; }
 .lc-asset:hover { background: #0b0d10; }
 .lc-asset__os { font-size: 11.5px; letter-spacing: .08em; color: var(--lc-accent); }
@@ -596,7 +532,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
   .lc-cap .lc-fill { min-width: 12px; }
   .lc-term__body { padding: 12px 10px; font-size: 11.5px; line-height: 1.7; }
   .lc-wordmark { font-size: clamp(58px, 16vw, 64px); margin-bottom: 14px; }
-  main > .hero--mast h1 { font-size: 30px; max-width: 14ch; }
+  main > .hero--mast h1 { font-size: clamp(24px, 7.2vw, 30px); max-width: none; }
   .hero--mast .hero__lead { margin-top: 12px; font-size: 15px; line-height: 1.6; }
   .hero--mast .btn-row { margin-top: 18px; }
   .hero--mast .hero-facts { margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -615,23 +551,21 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
   .footer__lede { font-size: 12px; }
 }
 
-
 .lc-download { width: min(100%, 360px); }
 @media (max-width: 639px) {
   .nav:not(.is-open) .nav__actions { display: flex !important; }
   .nav:not(.is-open) .nav__actions > .btn { display: none; }
   .nav .nav__actions .lc-lang { display: inline-flex !important; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
-  .lc-assets { display: none; }
+  
   .footer .closing__links .footer__col:nth-child(4) { display: none; }
-  #plugins .card > .panel { --p-h: 134px; }
-  html:not([data-lang="en"]) #plugins .group:first-child .card > .panel { --p-h: 190px; }
-  #plugins .lc-plugin__row:nth-of-type(n+5),
-  #plugins .lc-event:nth-of-type(n+5) { display: none; }
-  #plugins .section-head { margin-bottom: 24px; }
+  
+  
+  
+  
   .app .lc-chrome .lc-btn { display: none; }
-  .lc-protocol { display: none; }
-  .lc-plugin-foot { margin-top: var(--s-4); }
+  
+  
   #faq .faq-extra { display: none !important; }
   .lc-download { width: 100%; }
 }
@@ -660,8 +594,9 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
 .lc-step code { padding: 1px 4px; background: #111417; font-family: var(--font-mono); font-size: 11.5px; color: #e9e7e2; overflow-wrap: anywhere; }
 .lc-install__note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: #8b919a; }
 @media (max-width: 1279px) {
+  main > .hero.hero--mast { height: auto; min-height: 100svh; }
   .lc-copy > .span-6, .lc-copy > .span-5 { grid-column: 1 / -1; }
-  .lc-install { display: none; }
+  .lc-install { margin-top: var(--s-5); }
   .hero--mast .hero-facts { display: none; }
 }
 @media (max-width: 639px) {
@@ -672,56 +607,21 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
 }
 
 /* the print section is a paper sheet on the dark page */
-#print { background: #ece9e1; color: #14161a; --p-ink: #14161a; --p-muted: #5a5f67; --lc-accent: #1c4fbf; }
-#print .lc-kicker { color: #5a5f67; }
-#print .lc-kicker b { color: #1c4fbf; }
-#print .lc-kicker::after { border-color: #cfc9bb; }
-#print .section-head h2, #print .card > h3 { color: #14161a; }
-#print .section-head p, #print .card > p { color: #5a5f67; }
-#print .link { color: #1c4fbf; }
-#print .card { border-top-color: #cfc9bb; }
-#print .panel { border-color: #cfc9bb; }
-#print .step-num { color: #1c4fbf; }
 
-#print .lc-mini { --fx-bg: #f8f3ea; --fx-ink: #1b1d22; --fx-muted: #5f646c; --u-bg: #f8f3ea; --u-ink: #1b1d22; --u-muted: #5f646c; color: #1b1d22; background: #f8f3ea; }
-#print .lc-mini .lc-mini__bar b, #print .lc-mini .lc-queue__row b { color: #14213d; }
-#print .lc-mini .lc-queue__row, #print .lc-mini .lc-filepick em { color: #64718a; }
 @media (max-width: 639px) { .lc-term__body { font-size: 11.5px; line-height: 1.7; } }
-
-#plugins { background: #07080a; color: #e9e7e2; --p-ink: #e9e7e2; --p-muted: #8b919a; --lc-accent: #7da4ff; }
-#plugins .lc-plugin, #plugins .lc-events { --fx-bg: #0e1014; --fx-surface: #15181d; --fx-ink: #e9e7e2; --fx-muted: #8b919a; --fx-accent: #7da4ff; --fx-accent-ink: #06101f; background: #0e1014; border-color: #2a2d33; color: #e9e7e2; box-shadow: 0 14px 30px -20px #000; }
-#plugins .lc-plugin__row, #plugins .lc-event { border-top-color: #23262b; }
-#plugins .lc-plugin__row b, #plugins .lc-plugin__row .lc-ico + b { color: #e9e7e2; }
-#plugins .lc-plugin__row .lc-ico { background: #191c22; color: #9aa0a8; }
-#plugins .lc-plugin__row .lc-pill { color: #7fd6a8; background: #11251b; }
-#plugins .lc-plugin__row .lc-pill--off { color: #c9a86a; background: #241f14; }
-#plugins .lc-event { color: #9aa0a8; }
-#plugins .lc-event code { color: #e9e7e2; }
-#plugins .lc-event time { color: #8b919a; }
-#plugins .lc-container { color: #9aa0a8; }
-#plugins .lc-container__head b, #plugins .lc-container__kv b { color: #e9e7e2; }
-#plugins .lc-container__kv { border-top-color: #23262b; }
-#plugins .lc-container .lc-pill { color: #7fd6a8; background: #11251b; }
-#plugins .lc-off__title { color: #e9e7e2; }
-#plugins .lc-off p { color: #8b919a; }
-#plugins .lc-btn { background: #e9e7e2; color: #0e1014; }
-#plugins .lc-btn--ghost { background: transparent; color: #e9e7e2; box-shadow: inset 0 0 0 1px #2a2d33; }
-#plugins .panel { background: #efe9dd; border-color: #2a2d33; }
-#plugins .lc-manifest .k { color: #7da4ff; }
-#plugins .lc-manifest .s { color: #cfd2d8; }
 
 /* ---------------------------------------------------------------- the MiniMax scenes */
 .lc-shot { position: relative; flex: none; margin: 26px 0 0; overflow: hidden; background: #0a0c0f; border: 1px solid #23262b; }
 .lc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.lc-shot figcaption, .lc-devices__shot figcaption, .lc-close__media figcaption {
+.lc-shot figcaption, .lc-close__media figcaption {
   position: absolute; inset: auto 0 0 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 14px 18px; background: linear-gradient(transparent, rgb(7 8 10 / .9) 56%);
   font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #e9e7e2;
 }
-.lc-shot figcaption b, .lc-devices__shot figcaption b, .lc-close__media figcaption b { color: var(--lc-accent); font-weight: 500; }
+.lc-shot figcaption b, .lc-close__media figcaption b { color: var(--lc-accent); font-weight: 500; }
 .lc-shot--why { height: clamp(190px, 19vw, 250px); }
 .lc-shot--why img { object-position: 62% 52%; }
-.lc-shot--route { height: clamp(186px, 18vw, 236px); }
+
 .lc-why__alts { margin-top: 26px; }
 .lc-why__alts > .lc-alt { padding: 0; }
 .lc-why__alts > .lc-alt + .lc-alt { padding-left: 0; border-left: 0; }
@@ -729,43 +629,38 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
 .lc-alt span { font-size: 11.5px; letter-spacing: .12em; color: var(--lc-accent); }
 .lc-alt h3 { margin: 8px 0 0; font-family: var(--font-text); font-size: 17px; line-height: 1.35; font-weight: 500; color: var(--p-ink); }
 .lc-alt p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--p-muted); }
-#devices .frame--split { padding: 0; }
-.lc-devices__shot { display: flex; margin: 0; overflow: hidden; background: #0a0c0f; }
-.lc-devices__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 54%; }
+
 .lc-close__media { position: relative; flex: 1 1 0; overflow: hidden; min-height: clamp(130px, 18svh, 190px); border: 1px solid #23262b; background: #0a0c0f; }
 .lc-download { flex: none; }
-.lc-assets { flex: none; }
+
 @media (min-width: 640px) {
   .closing__cta.close--type { display: grid; grid-template-columns: minmax(0, 1fr) 410px; grid-template-rows: auto auto 1fr; column-gap: 64px; align-items: start; }
   .closing__cta.close--type > .section-head { grid-column: 1; grid-row: 1; }
   .closing__cta.close--type > .lc-close__media { grid-column: 2; grid-row: 1 / span 3; width: 100%; height: 100%; min-height: 280px; }
   .closing__cta.close--type > .lc-download { grid-column: 1; grid-row: 2; align-self: start; }
-  .closing__cta.close--type > .lc-assets { grid-column: 1; grid-row: 3; align-self: end; }
+  
 }
 .lc-close__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 56%; }
-.lc-how__end { display: none; }
-.lc-compare__row { padding: 8px 0; font-size: 13.5px; }
-#compare .section-head { margin-bottom: 24px; }
+
 .lc-devices__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: auto 0 0; padding-top: 16px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #8b919a; }
 @media (max-width: 639px) { .lc-devices__foot { display: none; } }
-.lc-compare__head { font-size: 11.5px; }
 
 @media (max-width: 639px) {
   .lc-shot--why { height: 176px; }
-  .lc-shot--route { height: 150px; }
-  .lc-shot--route img { object-fit: contain; }
-  .lc-shot figcaption, .lc-devices__shot figcaption, .lc-close__media figcaption { padding: 10px 12px; font-size: 11.5px; }
-  .lc-shot figcaption span + span, .lc-devices__shot figcaption span + span, .lc-close__media figcaption span + span { display: none; }
+  
+  
+  .lc-shot figcaption, .lc-close__media figcaption { padding: 10px 12px; font-size: 11.5px; }
+  .lc-shot figcaption span + span, .lc-close__media figcaption span + span { display: none; }
   .lc-why__alts > .lc-alt { padding: 0; }
   .lc-why__alts > .lc-alt + .lc-alt { margin-top: 18px; }
-  .lc-compare__row { font-size: 12.5px; padding: 9px 0; }
-  .lc-compare__head { font-size: 11px; }
+  
+  
   #how { --hm: 2; }
   #how .wrap { min-height: calc(2 * 100lvh - var(--padt) - var(--padb)); }
-  .lc-how__end { display: grid; gap: 14px; margin-top: auto; padding-top: 22px; border-top: 1px solid #23262b; }
-  .lc-how__end p { margin: 0; max-width: 34ch; font-size: 14px; line-height: 1.6; color: var(--p-muted); }
-  .lc-how__end p b { color: var(--p-ink); font-weight: 500; }
-  .lc-how__end .btn { width: 100%; }
+  
+  
+  
+  
   .lc-close__media { display: none; }
   footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 1; }
   footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-7); }
@@ -780,21 +675,16 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
   html[data-lang="en"] #how .section-head h2 { font-size: 26px; }
   html[data-lang="en"] #how .section-head p { font-size: 15px; }
   html[data-lang="en"] .lc-how__step { padding: 14px 0 12px; }
-  html[data-lang="en"] .lc-how__end { padding-top: 16px; }
-  html[data-lang="en"] #print .card > .panel { --p-h: 224px; }
-  html[data-lang="en"] #plugins .card > .panel { --p-h: 104px; }
+  
+  
+  
   html[data-lang="en"] .app > .lc-chrome .lc-crumb { display: none; }
   html[data-lang="en"] .lc-preview__bar > span { display: none; }
-  html[data-lang="en"] #plugins .lc-plugin__row:nth-of-type(n+3),
-  html[data-lang="en"] #plugins .lc-event:nth-of-type(n+3) { display: none; }
+  
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 </head>
 <body>
 <!-- type: software · deal: hero collage, nav-centre, footer-columns, close-type, space, tonal, client logo · moment: letters-assemble · grounds: files bg-dots, plugins bg-field -->
@@ -825,14 +715,14 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
         <div class="lc-mast">
           <div class="lc-mast__aside">
             <div class="lc-share-tile" role="img" aria-label="Open Lan Copy on another device: scan the QR code or type the LAN address 192.168.1.12:8080">
-              <div class="lc-share-tile__head"><span>OPEN ON ANY DEVICE</span><span>0.8.1</span></div>
+              <div class="lc-share-tile__head"><span>OPEN ON ANY DEVICE</span><span>0.19.0</span></div>
               <div class="lc-share-tile__body">
                 <span class="lc-qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1H0zM10 0h2v1H10zM14 0h1v1H14zM18 0h7v1H18zM0 1h1v1H0zM6 1h1v1H6zM9 1h1v1H9zM12 1h2v1H12zM15 1h2v1H15zM18 1h1v1H18zM24 1h1v1H24zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM10 2h2v1H10zM14 2h1v1H14zM18 2h1v1H18zM20 2h3v1H20zM24 2h1v1H24zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM9 3h1v1H9zM12 3h2v1H12zM15 3h2v1H15zM18 3h1v1H18zM20 3h3v1H20zM24 3h1v1H24zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM10 4h2v1H10zM14 4h1v1H14zM18 4h1v1H18zM20 4h3v1H20zM24 4h1v1H24zM0 5h1v1H0zM6 5h1v1H6zM9 5h1v1H9zM12 5h2v1H12zM15 5h2v1H15zM18 5h1v1H18zM24 5h1v1H24zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h7v1H18zM9 7h1v1H9zM12 7h2v1H12zM15 7h2v1H15zM6 8h1v1H6zM10 8h2v1H10zM14 8h1v1H14zM2 9h2v1H2zM5 9h1v1H5zM9 9h1v1H9zM12 9h2v1H12zM15 9h2v1H15zM19 9h1v1H19zM22 9h2v1H22zM0 10h2v1H0zM4 10h1v1H4zM6 10h3v1H6zM10 10h2v1H10zM14 10h1v1H14zM17 10h2v1H17zM20 10h2v1H20zM24 10h1v1H24zM2 11h2v1H2zM5 11h1v1H5zM9 11h1v1H9zM12 11h2v1H12zM15 11h2v1H15zM19 11h1v1H19zM22 11h2v1H22zM0 12h2v1H0zM4 12h1v1H4zM6 12h3v1H6zM10 12h2v1H10zM14 12h1v1H14zM17 12h2v1H17zM20 12h2v1H20zM24 12h1v1H24zM2 13h2v1H2zM5 13h1v1H5zM9 13h1v1H9zM12 13h2v1H12zM15 13h2v1H15zM19 13h1v1H19zM22 13h2v1H22zM0 14h2v1H0zM4 14h1v1H4zM6 14h3v1H6zM10 14h2v1H10zM14 14h1v1H14zM17 14h2v1H17zM20 14h2v1H20zM24 14h1v1H24zM2 15h2v1H2zM5 15h1v1H5zM9 15h1v1H9zM12 15h2v1H12zM15 15h2v1H15zM19 15h1v1H19zM22 15h2v1H22zM0 16h2v1H0zM4 16h1v1H4zM6 16h3v1H6zM10 16h2v1H10zM14 16h1v1H14zM17 16h2v1H17zM20 16h2v1H20zM24 16h1v1H24zM9 17h1v1H9zM12 17h2v1H12zM15 17h2v1H15zM19 17h1v1H19zM22 17h2v1H22zM0 18h7v1H0zM10 18h2v1H10zM14 18h1v1H14zM17 18h2v1H17zM20 18h2v1H20zM24 18h1v1H24zM0 19h1v1H0zM6 19h1v1H6zM9 19h1v1H9zM12 19h2v1H12zM15 19h2v1H15zM19 19h1v1H19zM22 19h2v1H22zM0 20h1v1H0zM2 20h3v1H2zM6 20h1v1H6zM10 20h2v1H10zM14 20h1v1H14zM17 20h2v1H17zM20 20h2v1H20zM24 20h1v1H24zM0 21h1v1H0zM2 21h3v1H2zM6 21h1v1H6zM9 21h1v1H9zM12 21h2v1H12zM15 21h2v1H15zM19 21h1v1H19zM22 21h2v1H22zM0 22h1v1H0zM2 22h3v1H2zM6 22h1v1H6zM10 22h2v1H10zM14 22h1v1H14zM17 22h2v1H17zM20 22h2v1H20zM24 22h1v1H24zM0 23h1v1H0zM6 23h1v1H6zM9 23h1v1H9zM12 23h2v1H12zM15 23h2v1H15zM19 23h1v1H19zM22 23h2v1H22zM0 24h7v1H0zM10 24h2v1H10zM14 24h1v1H14zM17 24h2v1H17zM20 24h2v1H20zM24 24h1v1H24z" fill="currentColor"/></svg></span>
                 <div class="lc-share-tile__meta"><b>192.168.1.12:8080</b><span>Scan with your phone camera</span></div>
               </div>
               <div class="lc-share-tile__foot"><i class="lc-dot"></i>Same Wi-Fi · no app</div>
             </div>
-            <p class="lc-cap"><span>LOCAL FILE TRANSFER</span><span class="lc-fill"></span><span>V0.8.1</span></p>
+            <p class="lc-cap"><span>LOCAL FILE TRANSFER</span><span class="lc-fill"></span><span>V0.19.0</span></p>
           </div>
           <div class="lc-wordmark" aria-hidden="true">LAN COPY</div>
         </div>
@@ -841,7 +731,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
             <div class="span-6">
               <p class="lc-eyebrow"><span class="lc-dot"></span>NO CLOUD. NO ACCOUNT. JUST THE LAN.</p>
               <h1 id="hero-h">在自己的设备之间传文件</h1>
-              <p class="hero__lead">同一 Wi-Fi 下，手机、平板和另一台电脑打开浏览器，就能互传文件、文件夹和文字。约 7 MB，一个可执行文件，不用注册。文件留在本机。</p>
+              <p class="hero__lead">同一 Wi-Fi 下，手机、平板和另一台电脑打开浏览器，就能互传文件、文件夹和文字。一个可执行文件，不用注册。文件留在本机。</p>
               <div class="btn-row">
                 <a class="btn btn--primary" href="https://github.com/jachy-h/lan-copy/releases/latest">下载 Lan Copy</a>
                 <a class="btn btn--secondary" href="#how">查看使用步骤</a>
@@ -849,25 +739,26 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
             </div>
             <div class="span-6 start-7 lc-install" data-install>
               <div class="lc-tabs" role="tablist" aria-label="选择平台">
-                <button class="lc-tab is-on" id="tab-win" type="button" role="tab" aria-selected="true" aria-controls="get-win" tabindex="0">Windows</button>
-                <button class="lc-tab" id="tab-mac" type="button" role="tab" aria-selected="false" aria-controls="get-mac" tabindex="-1">macOS</button>
+                <button class="lc-tab is-on" id="tab-mac" type="button" role="tab" aria-selected="true" aria-controls="get-mac" tabindex="0">macOS</button>
+                <button class="lc-tab" id="tab-win" type="button" role="tab" aria-selected="false" aria-controls="get-win" tabindex="-1">Windows</button>
                 <button class="lc-tab" id="tab-linux" type="button" role="tab" aria-selected="false" aria-controls="get-linux" tabindex="-1">Linux</button>
               </div>
-              <div class="lc-tabpanel" id="get-win" role="tabpanel" aria-labelledby="tab-win" tabindex="0">
-                <a class="lc-install__row" href="https://github.com/jachy-h/lan-copy/releases/download/v0.8.1/Lan-Copy-Windows-amd64.zip"><span class="lc-install__os">WINDOWS X64</span><span class="lc-install__file">Lan-Copy-Windows-amd64.zip</span><span class="lc-install__size">7.4 MB</span><span class="lc-install__arrow">↓</span></a>
+              <div class="lc-tabpanel" id="get-mac" role="tabpanel" aria-labelledby="tab-mac" tabindex="0">
+                <a class="lc-install__row" href="https://github.com/jachy-h/homebrew-jachy-h"><span class="lc-install__os">MACOS ARM64</span><span class="lc-install__file">Homebrew · jachy-h/jachy-h/lancopy</span><span class="lc-install__size">0.19.0</span><span class="lc-install__arrow">↗</span></a>
+                <ol class="lc-steps">
+                  <li><b>01</b><span class="lc-step">添加 tap <code>brew tap jachy-h/jachy-h</code></span></li>
+                  <li><b>02</b><span class="lc-step">安装 <code>brew install lancopy</code></span></li>
+                  <li><b>03</b><span class="lc-step">后台运行 <code>brew services start lancopy</code></span></li>
+                  <li><b>04</b><span class="lc-step">打开 <code>http://localhost:8080</code></span></li>
+                </ol>
+                <p class="lc-install__note">仅 macOS Apple Silicon。Homebrew 6+ 需要先 <code>brew trust --tap jachy-h/jachy-h</code>；升级用 <code>brew upgrade lancopy</code>，不要用应用内更新。</p>
+              </div>
+              <div class="lc-tabpanel" id="get-win" role="tabpanel" aria-labelledby="tab-win" tabindex="0" hidden>
+                <a class="lc-install__row" href="https://github.com/jachy-h/lan-copy/releases/latest"><span class="lc-install__os">WINDOWS X64</span><span class="lc-install__file">Lan-Copy-Windows-amd64.zip</span><span class="lc-install__size">8.4 MB</span><span class="lc-install__arrow">↓</span></a>
                 <ol class="lc-steps">
                   <li><b>01</b><span class="lc-step">下载 zip</span></li>
                   <li><b>02</b><span class="lc-step">解压 zip</span></li>
                   <li><b>03</b><span class="lc-step">双击 <code>lan-copy.exe</code>，或运行 <code>.\lan-copy.exe</code></span></li>
-                  <li><b>04</b><span class="lc-step">打开 <code>http://localhost:8080</code></span></li>
-                </ol>
-              </div>
-              <div class="lc-tabpanel" id="get-mac" role="tabpanel" aria-labelledby="tab-mac" tabindex="0" hidden>
-                <a class="lc-install__row" href="https://github.com/jachy-h/lan-copy/releases/download/v0.8.1/Lan-Copy-macOS-Apple-Silicon.tar.gz"><span class="lc-install__os">MACOS ARM64</span><span class="lc-install__file">Lan-Copy-macOS-Apple-Silicon.tar.gz</span><span class="lc-install__size">7.0 MB</span><span class="lc-install__arrow">↓</span></a>
-                <ol class="lc-steps">
-                  <li><b>01</b><span class="lc-step">下载 tar.gz</span></li>
-                  <li><b>02</b><span class="lc-step">解压 <code>tar -xzf Lan-Copy-macOS-Apple-Silicon.tar.gz</code></span></li>
-                  <li><b>03</b><span class="lc-step">运行 <code>./lan-copy</code></span></li>
                   <li><b>04</b><span class="lc-step">打开 <code>http://localhost:8080</code></span></li>
                 </ol>
               </div>
@@ -885,7 +776,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
           </div>
           <dl class="hero-facts">
             <div><dt>PLATFORMS</dt><dd>WINDOWS / MACOS / LINUX</dd></div>
-            <div><dt>PACKAGE</dt><dd>约 7 MB</dd></div>
+            <div><dt>PACKAGE</dt><dd>约 8 MB</dd></div>
             <div><dt>ACCOUNT</dt><dd>不需要</dd></div>
           </dl>
         </div>
@@ -899,7 +790,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
       <p class="lc-kicker"><b>01</b> / WHY</p>
       <div class="grid grid--top lc-why__grid">
         <div class="span-6">
-          <h2 id="why-h">设备早就在一起了。 <span class="muted">文件还在绕远路。</span></h2>
+          <h2 id="why-h"><span class="lc-line">设备早就在一起了。</span><span class="lc-line muted">文件还在绕远路。</span></h2>
           <p>网盘先上传再下载，聊天软件压缩照片、链接会过期，数据线一次只能接一台设备。Lan Copy 直接用你已经有的 Wi-Fi。</p>
         </div>
         <div class="span-6 start-7 lc-route" role="img" aria-label="The cloud way: device to cloud to device, with an account and an upload. The Lan Copy way: device directly to device on the same Wi-Fi.">
@@ -937,12 +828,12 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
         <article class="lc-how__step card card--row span-4">
           <span class="step-num">01</span>
           <h3>运行程序</h3>
-          <p>下载约 7 MB，解压后双击，或在终端执行 <code>./lan-copy</code>。</p>
+          <p>用 Homebrew 安装，或下载压缩包解压运行，整个程序约 8 MB。</p>
           <div class="lc-how__visual"><div class="lc-term ui ui-mock" role="img" aria-label="终端里运行 lan-copy，显示局域网地址和共享目录">
               <div class="lc-term__bar"><span>lan-copy — zsh</span><span>80 × 24</span></div>
               <div class="lc-term__body" aria-hidden="true">
                 <p><span class="lc-prompt">$</span> ./lan-copy</p>
-                <p class="lc-dim">lan copy 0.8.1</p>
+                <p class="lc-dim">lan copy 0.19.0</p>
                 <p>serving <b>192.168.1.12</b></p>
                 <p>shared&nbsp; <b>共享文件夹-lancopy</b></p>
                 <p>ready&nbsp;&nbsp; scan to open</p>
@@ -968,10 +859,6 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
             <div class="lc-how__file"><span class="lc-type lc-type--doc">DOC</span><span>合同终稿.docx</span><em>1.1 MB</em></div>
           </div>
         </article>
-      </div>
-      <div class="lc-how__end">
-        <p><b>三步都在浏览器里完成。</b>手机、平板和另一台电脑都不用装 App。</p>
-        <a class="btn btn--primary" href="https://github.com/jachy-h/lan-copy/releases/latest">下载 Lan Copy</a>
       </div>
     </div>
   </section>
@@ -1012,7 +899,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
             <div class="lc-preview__bar"><b>产品说明书.pdf</b><span>8.2 MB · 3 页</span><span class="lc-btn">打印</span></div>
             <div class="lc-paper">
               <h4>Lan Copy 产品说明书</h4>
-              <div class="lc-paper__meta">版本 0.8.1 · 2026-11-17</div>
+              <div class="lc-paper__meta">版本 0.19.0 · 2026-12-03</div>
               <div class="lc-paper__rule"></div>
               <p>Lan Copy 是一个在局域网内共享文件与文字的工具。启动后，同一 Wi-Fi 下的设备用浏览器打开地址即可使用。</p>
               <ol>
@@ -1046,7 +933,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
         <div class="frame frame--split span-6 start-7" role="img" aria-label="碎片快传页面：一条链接碎片和一张截图碎片，都显示 7 天后到期">
           <div class="stage stage--fade-br">
             <div class="at-rise fit lc-frag lc ui ui-mock" style="--fit-max:520px;--ax:40px;--ay:44px" aria-hidden="true">
-              <div class="lc-frag__bar"><b>碎片快传</b><span class="lc-count">2 条 · 7 天到期</span><span class="lc-btn">新碎片</span></div>
+              <div class="lc-frag__bar"><b>碎片快传</b><span class="lc-count">4 条 · 7 天到期</span><span class="lc-btn">新碎片</span></div>
               <div class="lc-compose"><span>粘贴文字、链接，或拖入图片…</span><span class="lc-btn">发布</span></div>
               <div class="lc-frag__grid">
                 <article class="lc-fcard">
@@ -1090,210 +977,19 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
     </div>
   </section>
 
-  <section class="section" id="local" data-moment="letters-assemble" data-scroll-moment aria-labelledby="local-h">
+  <section class="section" id="anywhere" aria-labelledby="anywhere-h">
     <div class="wrap">
-      <p class="lc-kicker"><b>05</b> / LOCAL ONLY</p>
-      <h2 id="local-h" class="mo-la__type">文件不离开局域网</h2>
-      <p class="mo-la__sub">手机、平板和电脑直接读写运行 Lan Copy 的那台机器。没有账号，没有上传，也没有第三方服务器。</p>
-      <p style="margin-top:var(--s-5);font-size:var(--t-small);color:var(--muted)">默认没有密码，只在可信的局域网使用。</p>
-    </div>
-  </section>
-
-  <section class="section" id="print" aria-labelledby="print-h">
-    <div class="wrap">
-      <div class="section-head section-head--row">
-        <div>
-          <p class="lc-kicker"><b>06</b> / PRINT</p>
-          <h2 id="print-h">手机上也能用电脑的打印机</h2>
-          <p>Windows 主机把已安装的打印机共享出来。选一份 PDF、JPG 或 PNG，翻页预览，确认后发送到那台电脑的打印队列。</p>
-        </div>
-        <a class="link" href="https://github.com/jachy-h/lan-copy#readme">查看打印说明</a>
-      </div>
-      <div class="grid grid--top">
-        <article class="card card--row span-4">
-          <span class="step-num">01</span>
-          <h3>选择文件</h3>
-          <p>支持 PDF、JPG 和 PNG，单个文件最大 50 MiB。</p>
-          <div class="panel panel--inset" role="img" aria-label="选择要打印的文件：发票 PDF、合同 JPG、截图 PNG">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:292px" aria-hidden="true"><div class="lc-mini lc ui ui-mock">
-              <div class="lc-mini__bar"><b>选择文件</b><span>本机</span></div>
-              <div class="lc-mini__body">
-                <div class="lc-filepick"><span class="lc-type lc-type--pdf">PDF</span><span>发票 2026-11.pdf</span><em>312 KB</em></div>
-                <div class="lc-filepick"><span class="lc-type lc-type--png">PNG</span><span>首页截图.png</span><em>2.4 MB</em></div>
-                <div class="lc-filepick"><span class="lc-type lc-type--mp4">JPG</span><span>合同照片.jpg</span><em>1.8 MB</em></div>
-              </div>
-            </div></div></div>
-          </div>
-        </article>
-        <article class="card card--row span-4">
-          <span class="step-num">02</span>
-          <h3>预览再发送</h3>
-          <p>可以翻页、放大；PDF 最多 50 页。</p>
-          <div class="panel panel--inset" role="img" aria-label="打印预览：第 2 页，可翻页和放大">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:292px" aria-hidden="true"><div class="lc-mini lc ui">
-              <div class="lc-mini__bar"><b>打印预览</b><span>第 2 / 3 页</span></div>
-              <div class="lc-mini__body">
-                <div class="lc-pageview"><i></i><i></i><i></i><i></i><i></i><div class="lc-pageview__foot"><span>−</span><span>100%</span><span>+</span></div></div>
-              </div>
-            </div></div></div>
-          </div>
-        </article>
-        <article class="card card--row span-4">
-          <span class="step-num">03</span>
-          <h3>到打印机取纸</h3>
-          <p>页面显示已提交，表示任务进了 Windows 队列；出纸请在设备处确认。</p>
-          <div class="panel panel--inset" role="img" aria-label="打印队列：3 页已提交到 HP LaserJet">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:292px" aria-hidden="true"><div class="lc-mini lc ui">
-              <div class="lc-mini__bar"><b>打印队列</b><span>1 份 · 单面</span></div>
-              <div class="lc-mini__body"><div class="lc-queue">
-                <div class="lc-queue__row"><span class="lc-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2.4 6.2 2.3 2.3 4.9-5"/></svg></span><span><b>发票 2026-11.pdf</b><br>HP LaserJet · 3 页</span></div>
-                <div class="lc-queue__row"><span class="lc-check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2.4 6.2 2.3 2.3 4.9-5"/></svg></span><span>已提交 14:06</span></div>
-                <div class="lc-queue__row" style="color:var(--u-soft)"><span class="lc-check" style="background:#f4efe4;color:#8a6a2a">…</span><span>等待打印机取纸</span></div>
-              </div></div>
-            </div></div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="devices" aria-labelledby="devices-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <p class="lc-kicker"><b>07</b> / DEVICES</p>
-          <h2 id="devices-h">每台设备都只用浏览器</h2>
-          <p style="margin-top:var(--s-4);font-size:var(--t-lead);line-height:1.5">手机、平板和另一台电脑不需要安装客户端。连上同一个 Wi-Fi，扫码或打开局域网地址，就能读写同一个目录。</p>
-          <p style="margin-top:var(--s-3);font-size:var(--t-body);line-height:1.6">共享目录里看到的是同一份文件，改动会立即出现在其他设备上。</p>
-          <ul style="display:grid;gap:var(--s-2);margin-top:var(--s-5);font-size:var(--t-body);color:var(--ink)">
-            <li>同一个 Wi-Fi，不用装客户端</li>
-            <li>扫码或输入局域网地址</li>
-            <li>共享目录由运行它的电脑管理</li>
-            <li>不需要账号，也没有云端中转</li>
-            <li>其他设备打不开时，先确认防火墙</li>
-          </ul>
-          <p style="margin-top:var(--s-5)"><a class="link" href="#faq">其他设备打不开？</a></p>
-        </div>
-        <figure class="frame frame--split span-6 start-7 lc-devices__shot">
-          <img src="assets/img/lan-devices-1400.webp" srcset="assets/img/lan-devices-800.webp 800w, assets/img/lan-devices-1400.webp 1400w" sizes="(max-width: 639px) 100vw, 620px" width="1400" height="1041" loading="eager" decoding="async" alt="一台运行 Lan Copy 的主机旁边，笔记本电脑和手机通过浏览器直接交换照片与文档。">
-        </figure>
-      </div>
-      <p class="lc-devices__foot"><span>4 DEVICES</span><span>ONE BROWSER TAB EACH</span><span>NO CLIENT</span></p>
-    </div>
-  </section>
-
-  <section class="section g2 g2m" id="plugins" aria-labelledby="plugins-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <p class="lc-kicker"><b>08</b> / PLUGINS</p>
-          <h2 id="plugins-h">插件服务，跟着文件一起跑</h2>
-          <p>Lan Copy 可以导入 Docker 镜像，把插件装在这台电脑上。插件能订阅上传、删除、移动和文本变化，在操作成功后收到签名事件。</p>
-        </div>
-        <div class="grid grid--top">
-          <article class="card lc-pcard span-6">
-            <h3>导入并启动镜像</h3>
-            <p>上传 docker save 生成的包，安装、启动、停止都在页面上完成。</p>
-            <div class="panel panel--inset" role="img" aria-label="插件服务列表：Image OCR 正在运行，Auto tag 已停止">
-              <div class="stage stage--fade-b lc-panel-fade"><div class="at-rise fit" style="--fit-max:300px" aria-hidden="true"><div class="lc-plugin lc ui ui-mock">
-                <div class="lc-plugin__row"><span class="lc-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M8 5v6"/></svg></span><b>Image OCR</b><span class="lc-pill"><i class="lc-dot" style="width:5px;height:5px;box-shadow:none"></i>运行中</span></div>
-                <div class="lc-plugin__row"><span class="lc-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4.5h10M3 8h10M3 11.5h6"/></svg></span><b>Auto tag</b><span class="lc-pill lc-pill--off">已停止</span></div>
-                <div class="lc-plugin__row"><span class="lc-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 2.5h6l2 2v9H4z"/><path d="M10 2.5v2h2"/></svg></span><b>PDF 合并</b><span class="lc-pill lc-pill--off">已停止</span></div>
-                <div class="lc-plugin__row"><span class="lc-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="m3 11 3-2.5 2.2 2 2-1.8 2.8 2.3"/></svg></span><b>图片压缩</b><span class="lc-pill lc-pill--off">已停止</span></div>
-                <div class="lc-plugin__row"><span class="lc-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h8M8 4v8M2.5 8a5.5 5.5 0 1 0 11 0 5.5 5.5 0 0 0-11 0z"/></svg></span><b>Webhook</b><span class="lc-pill"><i class="lc-dot" style="width:5px;height:5px;box-shadow:none"></i>运行中</span></div>
-                <div class="lc-plugin__row lc-plugin__import" style="color:var(--u-soft)"><span class="lc-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M3 8h10"/></svg></span>导入镜像包</div>
-              </div></div></div>
-            </div>
-          </article>
-          <article class="card lc-pcard span-6">
-            <h3>订阅文件事件</h3>
-            <p>插件在 Manifest 里声明订阅，操作成功后收到带 HMAC 签名的事件。</p>
-            <div class="panel panel--inset" role="img" aria-label="事件日志：文件上传、文本保存和文件夹创建都已投递">
-              <div class="stage stage--fade-b lc-panel-fade"><div class="at-rise fit" style="--fit-max:300px" aria-hidden="true"><div class="lc-events lc ui ui-mock">
-                <div class="lc-event"><i class="lc-dot"></i><code>file.uploaded</code><time>10:42:03</time></div>
-                <div class="lc-event is-new"><i class="lc-dot"></i><code>text.saved</code><time>10:41:18</time></div>
-                <div class="lc-event"><i class="lc-dot"></i><code>folder.created</code><time>10:38:51</time></div>
-                <div class="lc-event"><i class="lc-dot"></i><code>file.moved</code><time>10:36:02</time></div>
-                <div class="lc-event"><i class="lc-dot"></i><code>file.renamed</code><time>10:33:40</time></div>
-                <div class="lc-event"><i class="lc-dot"></i><code>folder.deleted</code><time>10:31:09</time></div>
-                <div class="lc-event"><i class="lc-dot"></i><code>system.ping</code><time>10:30:00</time></div>
-              </div></div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="group">
-        <div class="grid grid--top">
-          <article class="card lc-pcard span-6">
-            <h3>按容器隔离</h3>
-            <p>插件以受限容器运行。任何能打开 Lan Copy 的设备都能管理插件，只安装可信镜像。</p>
-            <div class="panel panel--inset" role="img" aria-label="容器状态：lan-copy-plugin-ocr 运行中，端口 127.0.0.1:9100">
-              <div class="stage stage--fade-b lc-panel-fade"><div class="at-rise fit" style="--fit-max:300px" aria-hidden="true"><div class="lc-plugin lc ui" style="padding:12px 14px">
-                <div class="lc-container">
-                  <div class="lc-container__head"><i class="lc-dot"></i><b>lan-copy-plugin-ocr</b><span class="lc-pill" style="margin-left:auto">运行中</span></div>
-                  <div class="lc-container__kv"><span>镜像</span><b>ocr:0.4.2</b></div>
-                  <div class="lc-container__kv"><span>端口</span><b>127.0.0.1:9100</b></div>
-                  <div class="lc-container__kv"><span>挂载</span><b>共享文件夹-lancopy</b></div>
-                  <div class="lc-container__kv"><span>已运行</span><b>2 天 4 小时</b></div>
-                  <div class="lc-container__kv"><span>重启</span><b>0 次</b></div>
-                </div>
-              </div></div></div>
-            </div>
-          </article>
-          <article class="card lc-pcard span-6">
-            <h3>Docker 不可用时仍可传文件</h3>
-            <p>Docker 不可用时，文件、碎片、打印和更新照常工作；插件入口会说明缺少运行时。</p>
-            <div class="panel panel--inset" role="img" aria-label="Docker 未运行，文件传输不受影响">
-              <div class="stage"><div class="at-rise fit" style="--fit-max:300px" aria-hidden="true"><div class="lc-plugin lc ui" style="padding:14px">
-                <div class="lc-off">
-                  <div class="lc-off__title"><i></i>Docker 未运行</div>
-                  <p>文件传输、碎片快传、打印和更新不受影响。安装 Docker 后回到这里启动插件。</p>
-                  <span class="lc-btn lc-btn--ghost">查看安装说明</span>
-                </div>
-              </div></div></div>
-            </div>
-          </article>
-        </div>
-        <div class="grid grid--top lc-plugin-foot">
-          <div class="lc-manifest lc ui span-6" role="img" aria-label="插件 Manifest：声明健康检查 /health、事件接口 /events 和三个订阅事件">
-            <div class="lc-manifest__bar"><b>manifest.json</b><span>image-ocr 0.4.2</span></div>
-            <pre>{
-  "endpoints": { <span class="k">"health"</span>: <span class="s">"/health"</span>, <span class="k">"events"</span>: <span class="s">"/events"</span> },
-  "events": [<span class="s">"file.uploaded"</span>, <span class="s">"text.created"</span>, <span class="s">"text.saved"</span>],
-  "mounts": [<span class="s">"shared"</span>]
-}</pre>
-          </div>
-          <div class="span-6 lc-protocol">
-            <p class="lc-kicker"><b>PLUGIN</b> / MANIFEST</p>
-            <h3>订阅和签名都写在 Manifest 里</h3>
-            <p>插件声明健康检查、事件接口和要订阅的事件；Lan Copy 用 HMAC 签名每次投递。</p>
-            <p style="margin-top:var(--s-4)"><a class="link" href="https://github.com/jachy-h/lan-copy/blob/main/docs/PLUGIN-PROTOCOL.md">读插件服务协议</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section lc-compare-sec" id="compare" aria-labelledby="compare-h">
-    <div class="wrap">
-      <p class="lc-kicker"><b>09</b> / COMPARE</p>
+      <p class="lc-kicker"><b>05</b> / ANY DEVICE</p>
       <div class="section-head">
-        <h2 id="compare-h">少走的那几步</h2>
-        <p>和网盘、聊天软件、数据线相比，Lan Copy 只做一件事：让同一网络里的设备直接传。</p>
+        <h2 id="anywhere-h">每台设备都只用浏览器</h2>
+        <p>手机、平板和另一台电脑不用装客户端。连上同一个 Wi-Fi，扫码或输入局域网地址，看到的就是同一个目录。</p>
       </div>
-      <div class="lc-compare" role="table" aria-label="Comparison of Lan Copy, cloud drives and chat apps">
-        <div class="lc-compare__row lc-compare__head" role="row">
-          <span role="columnheader"></span><span role="columnheader" class="is-us">Lan Copy</span><span role="columnheader">网盘</span><span role="columnheader">聊天软件</span>
-        </div>
-        <div class="lc-compare__row" role="row"><span role="rowheader">账号</span><span class="is-us">不需要</span><span>需要</span><span>需要</span></div>
-        <div class="lc-compare__row" role="row"><span role="rowheader">跨设备</span><span class="is-us">任意浏览器</span><span>App / 网页</span><span>App</span></div>
-        <div class="lc-compare__row" role="row"><span role="rowheader">大文件</span><span class="is-us">硬盘和 Wi-Fi 决定</span><span>套餐限制</span><span>压缩</span></div>
-        <div class="lc-compare__row" role="row"><span role="rowheader">同一局域网</span><span class="is-us">直接传</span><span>仍走公网</span><span>仍走公网</span></div>
-        <div class="lc-compare__row" role="row"><span role="rowheader">费用</span><span class="is-us">免费 / 开源</span><span>订阅</span><span>免费</span></div>
+      <div class="lc-anywhere">
+        <div class="lc-anywhere__item"><b>手机 / 平板</b><span>相机扫码，浏览器直接打开</span></div>
+        <div class="lc-anywhere__item"><b>另一台电脑</b><span>输入 <code>192.168.x.x:8080</code></span></div>
+        <div class="lc-anywhere__item"><b>共享目录</b><span>由运行 Lan Copy 的那台电脑管理</span></div>
       </div>
-      <figure class="lc-shot lc-shot--route">
-        <img src="assets/img/lan-route-2000.webp" srcset="assets/img/lan-route-1100.webp 1100w, assets/img/lan-route-2000.webp 2000w" sizes="(max-width: 639px) 100vw, 1256px" width="2000" height="667" loading="eager" decoding="async" alt="左侧文件先上传到云端再下载，绕了远路；右侧两台设备在同一 Wi-Fi 下直接相连。">
-      </figure>
+      <p class="lc-anywhere__note">也能在手机上选文件、发到电脑接的打印机；Docker 插件服务是可选项，用来订阅文件事件。两者都不影响传文件本身，细节见 <a class="link" href="https://github.com/jachy-h/lan-copy#readme">README</a>。</p>
     </div>
   </section>
 
@@ -1301,7 +997,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
-          <p class="lc-kicker"><b>10</b> / FAQ</p>
+          <p class="lc-kicker"><b>06</b> / FAQ</p>
           <h2 id="faq-h">常见问题<svg class="faq-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.6 1.1-1.6 2.3"/><path d="M12 17.2h.01"/></svg></h2>
           <p style="margin-top:var(--s-4);color:var(--muted);font-size:var(--t-lead);line-height:1.5">使用前需要知道的事，以及它不做什么。</p>
           <p style="margin-top:var(--s-5)"><a class="link" href="https://github.com/jachy-h/lan-copy/issues">在 GitHub 提问题</a></p>
@@ -1312,14 +1008,10 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
           </div>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>哪些系统可以用？</h3><p>Windows x64 和 macOS Apple Silicon 有发布包；Linux 用 Go 1.24+ 从源码运行。</p></div>
+          <div class="faq__item"><h3>哪些系统可以用？</h3><p>macOS Apple Silicon 用 Homebrew 装 <code>lancopy</code>；Windows x64 有压缩包；Linux 用 Go 1.24+ 从源码运行。</p></div>
           <div class="faq__item"><h3>文件和文字存在哪里？</h3><p>运行 Lan Copy 的电脑上，默认目录是「共享文件夹-lancopy」。</p></div>
           <div class="faq__item"><h3>为什么其他设备打不开？</h3><p>确认同一局域网，并允许通过系统防火墙；访客 Wi-Fi 可能隔离设备。</p></div>
-          <div class="faq__item"><h3>有账号和密码吗？</h3><p>没有。局域网内谁都能读写和更新，只在可信网络使用。</p></div>
-          <div class="faq__item"><h3>怎么更新？</h3><p>设置 → 更新会检查 GitHub 正式版，验证签名后安装并重启。</p></div>
-          <div class="faq__item faq-extra"><h3>能预览哪些文件？</h3><p>图片、PDF、Word 和 Excel 可以直接打开；其他文件先下载。</p></div>
-          <div class="faq__item faq-extra"><h3>能在 Docker 里运行吗？</h3><p>Lan Copy 本身跑在 Windows 或 macOS 主机上；只有插件服务需要 Docker。</p></div>
-          <div class="faq__item faq-extra"><h3>更新会丢失共享内容吗？</h3><p>不会。更新会保留共享目录和碎片，安装后自动重启并刷新页面。</p></div>
+          <div class="faq__item"><h3>怎么更新？</h3><p>macOS 用 <code>brew upgrade lancopy</code>；Windows 下载新版压缩包覆盖，共享目录和碎片不会丢。</p></div>
         </div>
       </div>
     </div>
@@ -1330,9 +1022,9 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <p class="lc-kicker"><b>11</b> / DOWNLOAD</p>
+        <p class="lc-kicker"><b>07</b> / DOWNLOAD</p>
         <h2 id="close-h">把文件留在自己的网络里</h2>
-        <p><img class="close-logo" src="assets/lan-copy-logo.svg" width="22" height="22" alt="">Windows x64 与 macOS 包约 7 MB；Linux 从源码运行。</p>
+        <p><img class="close-logo" src="assets/lan-copy-logo.svg" width="22" height="22" alt="">macOS 用 Homebrew 安装；Windows x64 压缩包约 8.4 MB；Linux 从源码运行。</p>
       </div>
       <figure class="close__media lc-close__media">
         <img src="assets/img/lan-package-1200.webp" srcset="assets/img/lan-package-700.webp 700w, assets/img/lan-package-1200.webp 1200w" sizes="(max-width: 639px) 100vw, 900px" width="1200" height="800" loading="eager" decoding="async" alt="一个极小的黑色立方体，一条电光蓝的线把它和下载连接起来。">
@@ -1345,7 +1037,7 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
           <a class="nav__logo" href="#top"><img src="assets/lan-copy-logo.svg" width="28" height="28" alt="" style="width:28px;height:28px;border-radius:7px">Lan Copy</a>
           <p class="footer__lede">局域网文件与文字快传，跑在自己的电脑上。</p>
         </div>
-        <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#files">内网空间</a></li><li><a href="#fragments">碎片快传</a></li><li><a href="#print">打印</a></li><li><a href="#plugins">插件服务</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#files">内网空间</a></li><li><a href="#fragments">碎片快传</a></li><li><a href="#anywhere">任意设备</a></li></ul></div>
         <div class="span-2 footer__col"><h3>项目</h3><ul><li><a href="https://github.com/jachy-h/lan-copy">源码</a></li><li><a href="https://github.com/jachy-h/lan-copy/releases">发布记录</a></li><li><a href="https://github.com/jachy-h/lan-copy#readme">使用说明</a></li><li><a href="https://jinyu.cool/projects/lan-copy/">案例介绍</a></li></ul></div>
         <div class="span-2 footer__col"><h3>帮助</h3><ul><li><a href="#faq">常见问题</a></li><li><a href="https://github.com/jachy-h/lan-copy/issues">反馈问题</a></li></ul></div>
       </div>
@@ -1363,6 +1055,5 @@ footer.closing { border-top: 1px solid #23262b; background: #07080a; }
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>

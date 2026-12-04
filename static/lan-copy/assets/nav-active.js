@@ -6,11 +6,7 @@
     how: "how",
     files: "features",
     fragments: "features",
-    local: "features",
-    print: "features",
-    devices: "features",
-    plugins: "features",
-    compare: "features",
+    anywhere: "features",
     faq: "faq"
   };
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));

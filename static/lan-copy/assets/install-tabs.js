@@ -38,11 +38,12 @@
     select(next, true);
   });
 
-  // Open on the visitor's own system; Windows stays the fallback.
+  // Open on the visitor's own system; macOS is the first tab.
   var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   var ua = navigator.userAgent || "";
   var initial = 0;
-  if (/mac|iphone|ipad/i.test(platform)) initial = 1;
+  if (/mac|iphone|ipad/i.test(platform) || /mac os x/i.test(ua)) initial = 0;
   else if (/linux/i.test(platform) && !/android/i.test(ua)) initial = 2;
+  else initial = 1;
   select(initial, false);
 })();

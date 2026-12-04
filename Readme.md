@@ -27,6 +27,11 @@ hugo --minify
 | 项目索引 | `layouts/projects.html` | `50-index.css` |
 | 搜索 | `layouts/search.html` | `60-search.css` |
 | 404 | `layouts/404.html` | `70-404.css` |
+| Lan Copy 落地页 | `static/lan-copy/index.html`（单文件静态页，独立设计系统） | `static/lan-copy/assets/` |
+
+Lan Copy 落地页不经过 Hugo 模板：`static/lan-copy/` 整目录原样发布到 `/lan-copy/`。
+macOS 安装只提供 Homebrew（`brew install jachy-h/jachy-h/lancopy`），Windows 提供 zip，
+Linux 从源码运行。改文案时同步 `assets/i18n.js` 的中英字典，否则英文切换会漏译。
 
 ## 首页与内容维护
 
